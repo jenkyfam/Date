@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singapore Oceanarium Date Confirmed! 🌊</title>
+    <link rel="stylesheet" href="yes.css">
+</head>
+<body>
+    <div class="celebration-bg">
+        <video autoplay muted loop playsinline preload="auto" webkit-playsinline>
+            <source src="https://www.singaporeoceanarium.com/content/dam/sgo/images-and-videos/homepage/chapter-images/chapter-introduction.mp4" type="video/mp4">
+            <!-- Fallback content for when video fails -->
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+    <main class="container">
+        <div class="success-card">
+            <header class="celebration-header">
+                <h1>I knew you would say yes!</h1>
+                <h2>Date Confirmed!</h2>
+            </header>
+            
+            
+            <div class="celebration-message">
+                
+                <div class="date-details">
+                    <h3>See you at:</h3>
+                    <p class="location">📍 <strong>Singapore Oceanarium</strong></p>
+                    <p class="datetime">🗓️ <strong>Sunday, 5 October</strong></p>
+                </div>
+                
+            </div>
+            
+            <div class="action-buttons">
+                <button onclick="window.history.back()" class="btn secondary-btn">
+                    ← Go Back
+                </button>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        // Add some celebration effects
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🎉 Success! Date confirmed! 🎉');
+            
+            // Create swimming fish celebration effect
+            createSwimmingFish();
+        });
+        
+        function shareDate() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Coffee Date Confirmed!',
+                    text: 'Just confirmed a coffee date! 💕',
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                // Fallback: copy to clipboard
+                const text = 'Just confirmed a coffee date at Tiong Bahru Bakery on Saturday, Sep 7, 3:00 PM! ☕️💕';
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Date details copied to clipboard! 📋');
+                }).catch(() => {
+                    alert('Unable to share, but the date is confirmed! 🎉');
+                });
+            }
+        }
+        
+        function createSwimmingFish() {
+            const fishTypes = [
+                { emoji: '🐠', name: 'tropical-fish', minSize: 20, maxSize: 35 },
+                { emoji: '🐟', name: 'fish', minSize: 18, maxSize: 30 },
+                { emoji: '🦈', name: 'shark', minSize: 30, maxSize: 45 },
+                { emoji: '🐡', name: 'blowfish', minSize: 15, maxSize: 25 },
+                { emoji: '🎣', name: 'fishing', minSize: 12, maxSize: 20 },
+                { emoji: '🦑', name: 'squid', minSize: 25, maxSize: 40 },
+                { emoji: '🐙', name: 'octopus', minSize: 22, maxSize: 35 },
+                { emoji: '🦞', name: 'lobster', minSize: 20, maxSize: 30 }
+            ];
+            
+            // Create multiple schools of fish
+            for (let school = 0; school < 4; school++) {
+                setTimeout(() => {
+                    const fishContainer = document.createElement('div');
+                    fishContainer.className = 'fish-container';
+                    fishContainer.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        pointer-events: none;
+                        z-index: 500;
+                        overflow: hidden;
+                    `;
+                    document.body.appendChild(fishContainer);
+                    
+                    // Create fish in this school
+                    const fishInSchool = Math.random() * 15 + 8; // 8-23 fish per school
+                    for (let i = 0; i < fishInSchool; i++) {
+                        setTimeout(() => {
+                            const fishType = fishTypes[Math.floor(Math.random() * fishTypes.length)];
+                            const fish = document.createElement('div');
+                            const size = Math.random() * (fishType.maxSize - fishType.minSize) + fishType.minSize;
+                            const startY = Math.random() * 80 + 10; // 10% to 90% of screen height
+                            const direction = Math.random() > 0.5 ? 1 : -1; // Left to right or right to left
+                            const startX = direction === 1 ? -100 : window.innerWidth + 100;
+                            const endX = direction === 1 ? window.innerWidth + 100 : -100;
+                            const swimDuration = Math.random() * 8 + 6; // 6-14 seconds swim time
+                            const verticalWave = Math.random() * 60 + 20; // Wave amplitude
+                            const waveFrequency = Math.random() * 3 + 1; // Wave frequency
+                            
+                            fish.innerHTML = fishType.emoji;
+                            fish.style.cssText = `
+                                position: absolute;
+                                font-size: ${size}px;
+                                top: ${startY}%;
+                                left: ${startX}px;
+                                opacity: ${Math.random() * 0.6 + 0.4};
+                                transform-origin: center;
+                                filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+                                z-index: ${Math.floor(Math.random() * 100) + 500};
+                                ${direction === -1 ? 'transform: scaleX(-1);' : ''}
+                            `;
+                            
+                            // Create unique swimming animation for each fish
+                            const fishId = `fish${school}${i}`;
+                            const keyframes = `
+                                @keyframes swim${fishId} {
+                                    0% {
+                                        transform: translateX(0) translateY(0) ${direction === -1 ? 'scaleX(-1)' : 'scaleX(1)'} rotate(0deg);
+                                        opacity: ${Math.random() * 0.6 + 0.4};
+                                    }
+                                    25% {
+                                        transform: translateX(${(endX - startX) * 0.25}px) translateY(${Math.sin(Math.PI * 0.5 * waveFrequency) * verticalWave}px) ${direction === -1 ? 'scaleX(-1)' : 'scaleX(1)'} rotate(${Math.sin(Math.PI * 0.5) * 10}deg);
+                                        opacity: 1;
+                                    }
+                                    50% {
+                                        transform: translateX(${(endX - startX) * 0.5}px) translateY(${Math.sin(Math.PI * waveFrequency) * verticalWave}px) ${direction === -1 ? 'scaleX(-1)' : 'scaleX(1)'} rotate(${Math.sin(Math.PI) * 8}deg);
+                                        opacity: 1;
+                                    }
+                                    75% {
+                                        transform: translateX(${(endX - startX) * 0.75}px) translateY(${Math.sin(Math.PI * 1.5 * waveFrequency) * verticalWave}px) ${direction === -1 ? 'scaleX(-1)' : 'scaleX(1)'} rotate(${Math.sin(Math.PI * 1.5) * 6}deg);
+                                        opacity: 0.8;
+                                    }
+                                    100% {
+                                        transform: translateX(${endX - startX}px) translateY(${Math.sin(Math.PI * 2 * waveFrequency) * verticalWave}px) ${direction === -1 ? 'scaleX(-1)' : 'scaleX(1)'} rotate(0deg);
+                                        opacity: 0;
+                                    }
+                                }
+                            `;
+                            
+                            // Add swimming animation
+                            const style = document.createElement('style');
+                            style.textContent = keyframes;
+                            document.head.appendChild(style);
+                            
+                            fish.style.animation = `swim${fishId} ${swimDuration}s linear forwards`;
+                            fishContainer.appendChild(fish);
+                            
+                            // Remove fish and its keyframes after animation
+                            setTimeout(() => {
+                                fish.remove();
+                                style.remove();
+                            }, swimDuration * 1000);
+                        }, i * Math.random() * 500); // Stagger fish creation randomly
+                    }
+                    
+                    // Remove container after all fish are done
+                    setTimeout(() => fishContainer.remove(), 15000);
+                }, school * 800); // Stagger schools every 800ms
+            }
+            
+            // Create some special larger fish that swim individually
+            setTimeout(() => {
+                const specialFish = ['🐋', '🦈', '🐙'];
+                specialFish.forEach((fishEmoji, index) => {
+                    setTimeout(() => {
+                        const fishContainer = document.createElement('div');
+                        fishContainer.className = 'special-fish-container';
+                        fishContainer.style.cssText = `
+                            position: fixed;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 100%;
+                            pointer-events: none;
+                            z-index: 600;
+                            overflow: hidden;
+                        `;
+                        document.body.appendChild(fishContainer);
+                        
+                        const fish = document.createElement('div');
+                        const size = Math.random() * 30 + 50; // Larger special fish
+                        const startY = Math.random() * 60 + 20;
+                        const direction = Math.random() > 0.5 ? 1 : -1;
+                        const startX = direction === 1 ? -150 : window.innerWidth + 150;
+                        const endX = direction === 1 ? window.innerWidth + 150 : -150;
+                        const swimDuration = Math.random() * 6 + 8; // 8-14 seconds
+                        
+                        fish.innerHTML = fishEmoji;
+                        fish.style.cssText = `
+                            position: absolute;
+                            font-size: ${size}px;
+                            top: ${startY}%;
+                            left: ${startX}px;
+                            opacity: 0.9;
+                            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+                            z-index: 650;
+                            ${direction === -1 ? 'transform: scaleX(-1);' : ''}
+                        `;
+                        
+                        const specialKeyframes = `
+                            @keyframes swimSpecial${index} {
+                                0% {
+                                    transform: translateX(0) translateY(0) ${direction === -1 ? 'scaleX(-1)' : 'scaleX(1)'};
+                                    opacity: 0;
+                                }
+                                10% {
+                                    opacity: 0.9;
+                                }
+                                90% {
+                                    opacity: 0.9;
+                                }
+                                100% {
+                                    transform: translateX(${endX - startX}px) translateY(${Math.sin(Math.PI) * 30}px) ${direction === -1 ? 'scaleX(-1)' : 'scaleX(1)'};
+                                    opacity: 0;
+                                }
+                            }
+                        `;
+                        
+                        const style = document.createElement('style');
+                        style.textContent = specialKeyframes;
+                        document.head.appendChild(style);
+                        
+                        fish.style.animation = `swimSpecial${index} ${swimDuration}s ease-in-out forwards`;
+                        fishContainer.appendChild(fish);
+                        
+                        setTimeout(() => {
+                            fishContainer.remove();
+                            style.remove();
+                        }, swimDuration * 1000);
+                    }, index * 2000);
+                });
+            }, 2000);
+        }
+        
+        // Fish swimming styles are dynamically created in the createSwimmingFish function
+    </script>
+</body>
+</html>
